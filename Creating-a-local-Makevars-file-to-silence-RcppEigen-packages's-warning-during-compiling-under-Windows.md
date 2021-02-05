@@ -5,15 +5,15 @@ Here is an example for a Linux server running CentOS:
      CXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION
      CXX14=g++
 
-[@mkapur](https://github.com/mkapur)   gives another example above.  
+[@mkapur](https://github.com/mkapur) gives another example above.  
 
-The location R looks for the user ‘Makevars’ file is found with:
+The location R looks for the user ‘Makevars’ file (often Makevars.win64 under Windows) is found with:
 
       tools::makevars_user()
 
 
 
-Under Windows, neither adding '-Wno-ignored-attributes' in the Makeconf file nor in the Makevars.win64 file works consistently since tools:::.shlib_internal adds the all warnings, '-Wall', flag to the compile call.
+Under Windows, neither adding '-Wno-ignored-attributes' in the Makeconf file nor in the Makevars.win64 file works consistently since tools:::.shlib_internal() adds the all warnings, '-Wall', flag to the compile call.
 
 However, I have found that creating a local Makevars does work.
 
