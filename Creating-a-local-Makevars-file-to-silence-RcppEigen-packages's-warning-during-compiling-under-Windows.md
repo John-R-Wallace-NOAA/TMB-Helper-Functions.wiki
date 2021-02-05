@@ -5,7 +5,7 @@ Here is an example for a Linux server running CentOS:
      CXX14FLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION
      CXX14=g++
 
- @mkapur gives another example above.
+[@mkapur](https://github.com/mkapur)   gives another example above.  
 
 The location R looks for the user ‘Makevars’ file is found with:
 
