@@ -71,7 +71,7 @@ Creating a local Makevars without the '-Wall' flag using the code below removes 
 
 And we are left with no warnings.
 
-Now that the compile options are easily seen in the main code, adding options using 'xf' (e.g. diagnostic flags) or hand editing becomes easy.
+Now that the compile options are easily seen in the main code, adding options using 'xf' (e.g. diagnostic flags) or hand editing the compile options becomes easy.
 
 I have used this method to write a Window's version of runExample();  [runExampleWin](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions/tree/master/R) also utilizes dyn.unload() when the clean argument is TRUE. This makes re-compiling easier. The [README.md](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions) shows some examples.
 
