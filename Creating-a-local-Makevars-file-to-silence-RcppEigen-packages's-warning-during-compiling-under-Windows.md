@@ -80,7 +80,7 @@ I learned about the GCC command line options here:
 
      http://tigcc.ticalc.org/doc/comopts.html#SEC4
 
-Also, the make utility needs tabs (/t) in the Makevars file, so make sure your text editor does not change the tabs to spaces:
+Also, the make utility needs tabs (\t) in the Makevars file, so make sure your text editor does not change the tabs to spaces:
 
     https://unix.stackexchange.com/questions/125757/make-complains-missing-separator-did-you-mean-tab
 
