@@ -26,24 +26,25 @@ Under Win-R the excess RcppEigen packages's warnings can be seen by running:
      
      compile('simple.cpp')
 
-However, creating a local Makevars without the '-Wall' flag usually removes all warnings, however for the 'simple' example an 'aggressive loop optimizations' warning still persists (at least on my system):
+Creating a local Makevars without the '-Wall' flag usually removes all the warnings. However, for the 'simple' example an 'aggressive loop optimizations' warning still persists (at least on my system):
 
 
      file.remove('simple.o')
      file.remove('simple.dll')
          
      # Create a local 'Makevars' file without the all warnings, '-Wall', flag  
-     V <- 'simple'
-     Ri <- file.path(paste0(R.home(), '/include'))
-     Ti <- file.path(paste0(R.home(), '/library/TMB/include'))
-     x64 <- file.path(paste0(R.home(), '/bin/x64'))
-          
-     sink("Makevars")
+    V <- 'simple'
+    xF <- ""  # Extra flags
+    Ri <- paste0(R.home(), '/include')
+    Ti <- system.file("include", package = "TMB")
+    Arch <- paste0(R.home(), '/bin', Sys.getenv("R_ARCH"))
+         
+    sink('Makevars')
        cat(paste0('\n\n', V, '.o: ', V, '.cpp\n'))
        cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -I"', Ri, '" -DNDEBUG -I"', Ti, '" -DTMB_SAFEBOUNDS -DLIB_UNLOAD=R_unload_', V, 
-                  ' -DTMB_LIB_INIT=R_init_', V, ' -O2 -mfpmath=sse -msse2 -mstackrealign -c ', V, '.cpp -o ', V, '.o\n'))
-       cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -shared -s -static-libgcc -o ', V, '.dll ',  V, '.o -L', x64,' -lR\n')) 
-     sink()
+                  ' -DTMB_LIB_INIT=R_init_', V, ' -O2 -mfpmath=sse -msse2 -mstackrealign -c ', xF, ' ', V, '.cpp -o ', V, '.o\n'))
+       cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -shared -s -static-libgcc -o ', V, '.dll ',  V, '.o -L', Arch,' -lR\n')) 
+    sink()
           
      compile('simple.cpp')
 
@@ -53,23 +54,27 @@ However, creating a local Makevars without the '-Wall' flag usually removes all 
      file.remove('simple.dll')
      
      # Create a local 'Makevars' file without the all warnings, '-Wall', flag, but adding '-Wno-aggressive-loop-optimizations'
-     V <- 'simple'
-     Ri <- file.path(paste0(R.home(), '/include'))
-     Ti <- file.path(paste0(R.home(), '/library/TMB/include'))
-     x64 <- file.path(paste0(R.home(), '/bin/x64'))
-          
-     sink("Makevars")
+    V <- 'simple'
+    xF <- '-Wno-aggressive-loop-optimizations'  # Extra flags
+    Ri <- paste0(R.home(), '/include')
+    Ti <- system.file("include", package = "TMB")
+    Arch <- paste0(R.home(), '/bin', Sys.getenv("R_ARCH"))
+         
+    sink('Makevars')
        cat(paste0('\n\n', V, '.o: ', V, '.cpp\n'))
        cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -I"', Ri, '" -DNDEBUG -I"', Ti, '" -DTMB_SAFEBOUNDS -DLIB_UNLOAD=R_unload_', V, 
-              ' -DTMB_LIB_INIT=R_init_', V, ' -O2 -mfpmath=sse -msse2 -mstackrealign -c -Wno-aggressive-loop-optimizations ', V, '.cpp -o ', V, '.o\n'))
-       cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -shared -s -static-libgcc -o ', V, '.dll ',  V, '.o -L', x64,' -lR\n')) 
-     sink()
+                  ' -DTMB_LIB_INIT=R_init_', V, ' -O2 -mfpmath=sse -msse2 -mstackrealign -c ', xF, ' ', V, '.cpp -o ', V, '.o\n'))
+       cat(paste0('\tC:/rtools40/mingw64/bin/g++ -std=gnu++11 -shared -s -static-libgcc -o ', V, '.dll ',  V, '.o -L', Arch,' -lR\n')) 
+    sink()
      
      compile('simple.cpp')
 
 And we are left with no warnings.
 
-Now that the compile options are easily seen in the main code, changing options becomes easy, e.g. adding diagnostic flags.
+Now that the compile options are easily seen in the main code, adding options using 'xf' (e.g. adding diagnostic flags) or hand editing becomes easy.
+
+I have used this method to write a Window's version of runExample().  [runExampleWin](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions/tree/master/R) also uses dyn.unload() to make re-compiling easier. The [README.md](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions)  shows some examples
+
 
 I learned about the GCC command line options here:
 
