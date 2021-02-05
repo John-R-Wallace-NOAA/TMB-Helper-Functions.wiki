@@ -48,7 +48,7 @@ Creating a local Makevars without the '-Wall' flag using the code below removes 
           
      compile('simple.cpp')
 
-   However, this gives an opportunity to demonstrate the use of 'xf'. The 'aggressive loop optimizations' warnings can be removed by adding the -Wno-aggressive-loop-optimizations flag:
+   However, this gives an opportunity to demonstrate the use of 'xf'. The 'aggressive loop optimizations' warnings can be removed by adding the '-Wno-aggressive-loop-optimizations' flag:
    
      file.remove('simple.o')
      file.remove('simple.dll')
