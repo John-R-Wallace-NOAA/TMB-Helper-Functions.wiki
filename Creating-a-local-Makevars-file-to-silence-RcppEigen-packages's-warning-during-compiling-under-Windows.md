@@ -1,4 +1,4 @@
-Under Linux using the flag '-Wno-ignored-attributes' in a Makevars file prevents the extreme RcppEigen packages's warnings during compiling:
+Under Linux using the flag '-Wno-ignored-attributes' in a Makevars file prevents the extreme RcppEigen package's warnings during compiling:
 
 Here is an example for a Linux server running CentOS:
     
