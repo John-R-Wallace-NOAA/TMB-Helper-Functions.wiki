@@ -29,10 +29,10 @@ Under Win-R the excess RcppEigen packages's warnings can be seen by running:
 Creating a local Makevars without the '-Wall' flag usually removes all the warnings. However, for the 'simple' example an 'aggressive loop optimizations' warning still persists (at least on my system):
 
 
-     file.remove('simple.o')
-     file.remove('simple.dll')
+    file.remove('simple.o')
+    file.remove('simple.dll')
          
-     # Create a local 'Makevars' file without the all warnings, '-Wall', flag  
+    # Create a local 'Makevars' file without the all warnings, '-Wall', flag  
     V <- 'simple'
     xF <- ""  # Extra flags
     Ri <- paste0(R.home(), '/include')
@@ -73,13 +73,16 @@ And we are left with no warnings.
 
 Now that the compile options are easily seen in the main code, adding options using 'xf' (e.g. diagnostic flags) or hand editing becomes easy.
 
-I have used this method to write a Window's version of runExample().  [runExampleWin](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions/tree/master/R) also uses dyn.unload() to make re-compiling easier. The [README.md](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions)  shows some examples
+I have used this method to write a Window's version of runExample();  [runExampleWin](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions/tree/master/R) also utilizes dyn.unload() when the clean argument is TRUE, to make re-compiling easier. The [README.md](https://github.com/John-R-Wallace-NOAA/TMB-Helper-Functions) shows some examples
 
 
 I learned about the GCC command line options here:
 
      http://tigcc.ticalc.org/doc/comopts.html#SEC4
 
+Also, the make utility needs tabs (/t) in the Makevars file, so make sure your text editor does not change the tabs to spaces:
+
+    https://unix.stackexchange.com/questions/125757/make-complains-missing-separator-did-you-mean-tab
 
 
 
