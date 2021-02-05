@@ -13,7 +13,7 @@ The location R looks for the user ‘Makevars’ file (often Makevars.win64 unde
 
 
 
-Under Windows, neither adding '-Wno-ignored-attributes' in the Makeconf file nor in the Makevars.win64 file works consistently since tools:::.shlib_internal() adds the all warnings, '-Wall', flag to the compile call.
+Under Windows, neither adding '-Wno-ignored-attributes' in the Makeconf file nor in the Makevars.win64 file works consistently since tools:::.shlib_internal() adds the 'all warnings', '-Wall', flag to the compile call.
 
 However, I have found that creating a local Makevars does work.
 
