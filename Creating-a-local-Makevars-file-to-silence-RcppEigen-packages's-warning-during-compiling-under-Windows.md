@@ -17,7 +17,7 @@ Under Windows, neither adding '-Wno-ignored-attributes' in the Makeconf file nor
 
 However, I have found that creating a local Makevars does work.
 
-Under Win-R the excess RcppEigen packages's warnings can be seen by running:
+Under Win-R the excess RcppEigen package's warnings can be seen by running:
 
      library(TMB)
      
