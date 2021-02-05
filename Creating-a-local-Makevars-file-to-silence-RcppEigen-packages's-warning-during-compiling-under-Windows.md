@@ -26,7 +26,7 @@ Under Win-R the excess RcppEigen package's warnings can be seen by running:
      
      compile('simple.cpp')
 
-Creating a local Makevars without the '-Wall' flag usually removes all the warnings. However, for the 'simple' example an 'aggressive loop optimizations' warning still persists (at least on my system):
+This works great and creating a local Makevars without the '-Wall' flag usually removes all the warnings. However, for the 'simple' example an 'aggressive loop optimizations' warning still persists (at least on my system):
 
 
     file.remove('simple.o')
