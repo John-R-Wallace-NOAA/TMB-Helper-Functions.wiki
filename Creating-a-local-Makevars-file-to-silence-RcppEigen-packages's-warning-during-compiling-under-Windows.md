@@ -1,3 +1,5 @@
+## Creating a local Makevars file to silence RcppEigen packages's warning during compiling under Windows
+
 Under Linux using the flag '-Wno-ignored-attributes' in a Makevars file prevents the extreme RcppEigen package's warnings during compiling:
 
 Here is an example for a Linux server running CentOS:
